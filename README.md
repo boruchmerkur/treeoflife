@@ -25,3 +25,11 @@ A debating platform: pick a side, label every point fact (with a source) or opin
 - **Moderation:** set `FACT_ADMIN_KEY` in Netlify → Site configuration → Environment variables (any long random string). Then open `/fact/#/mod`, enter it, and that browser can delete any debate, point or rebuttal.
 - The four sample debates are added automatically the first time the live site is visited, with no votes.
 - If the API can't be reached (e.g. opening the file locally), the page runs as an offline demo saved in that browser.
+
+## ACHIM (`/achim/`)
+Pairs each soldier one-to-one with someone at home (a scholar who learns or a davener who prays for them by name). Each side can log "I learned / davened for you", "please daven", "a mitzvah in your merit", "I'm OK".
+- `achim/index.html` — the page. `achim/core.mjs` — sign-up, matching (longest-waiting, same language) and privacy rules, shared by the page and the server.
+- `netlify/functions/achim-api.mjs` — the backend at `/api/achim`, storing everything in Netlify Blobs (store `achim`).
+- **Privacy:** no accounts, emails or phones. Signing up gives a secret private link; only its hash is stored. The public sees totals only; each person sees only their partner. Messages with phone numbers, emails or links are refused.
+- **Moderation:** set `ACHIM_ADMIN_KEY` in Netlify's environment variables, then open `/achim/#/admin` to see reported pairs, clear reports, or remove a person (their partner is re-paired first in line).
+- If the API can't be reached (e.g. opening the file locally), the page runs as a preview saved in that browser.

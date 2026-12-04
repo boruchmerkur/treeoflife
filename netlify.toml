@@ -16,3 +16,9 @@
   for = "/fact/*.mjs"
   [headers.values]
     Content-Type = "text/javascript; charset=utf-8"
+
+# ACHIM (/achim/) loads its shared rules as an ES module too.
+[[headers]]
+  for = "/achim/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"

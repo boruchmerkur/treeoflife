@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* /achim → /achim/ so relative files resolve */if(/\/achim$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACHIM — A soldier and a scholar, side by side</title>
+<meta name="description" content="ACHIM pairs every soldier with someone at home who learns Torah and davens for them by name — one to one, each giving the other strength.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ACHIM — אחים">
+<meta property="og:description" content="One soldier. One person learning and davening for them by name. Brothers, each holding the other up.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='700' font-size='40' fill='%23d4a72c'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14213d; --night2:#1d2d50; --paper:#f7f2e6; --card:#fffdf8;
+  --gold:#d4a72c; --gold-soft:#f3e3b3;
+  --olive:#4f5d2f; --olive-soft:#e4e8d4;   /* the soldier */
+  --sky:#1f5c99;  --sky-soft:#dbe7f3;      /* the one who learns & davens */
+  --ink:#1b1b1b; --mute:#66625a; --line:#e2d9c4; --bad:#a3271d;
+  --serif:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;
+  --sans:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--sky)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;width:100%}
+.narrow{max-width:720px}
+main{flex:1}
+.he{font-family:var(--serif);direction:rtl;unicode-bidi:isolate}
+
+/* top bar */
+.bar{background:var(--night);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
+.logo b{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.12em}
+.logo .he{color:var(--gold);font-size:24px;font-weight:700}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--night2)}
+.nav a.cta{background:var(--gold);color:var(--night)}
+.nav a.cta:hover{background:#e6bd4a}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;background:var(--night);color:#fff;transition:transform .08s, filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.olive{background:var(--olive)}
+.btn.sky{background:var(--sky)}
+.btn.ghost{background:transparent;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}
+.btn.sm{padding:8px 13px;font-size:14px;border-radius:10px}
+.btn.link{background:none;color:var(--mute);padding:6px 4px;font-weight:600;text-decoration:underline}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%, #2a3d6b 0%, transparent 60%), var(--night);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero .he-big{font-family:var(--serif);font-weight:900;color:var(--gold);font-size:clamp(70px,14vw,150px);line-height:.9;direction:rtl}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5vw,54px);line-height:1.08;margin-top:14px;max-width:780px}
+.hero p.lede{font-size:clamp(18px,2.2vw,22px);max-width:640px;margin-top:18px;color:#d7dceb}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .ctas .btn{font-size:17px;padding:15px 22px}
+.hero .ctas .btn.olive{background:#6b7d3d}
+.hero .ctas .btn.sky{background:#2f78c2}
+.verse{margin-top:44px;border-left:3px solid var(--gold);padding:4px 0 4px 18px;max-width:640px}
+.verse .he{display:block;font-size:22px;color:#fff;text-align:right}
+.verse small{display:block;color:#aeb6cc;font-size:15px;margin-top:6px}
+
+/* counters */
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;margin-top:-36px;position:relative;box-shadow:0 10px 30px rgba(20,33,61,.08);overflow:hidden}
+.counter{padding:20px 16px;text-align:center;background:var(--card)}
+.counter b{display:block;font-family:var(--serif);font-size:38px;line-height:1;color:var(--night)}
+.counter span{font-size:14px;color:var(--mute);font-weight:600}
+
+section.block{padding:64px 0 10px}
+h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.1;color:var(--night)}
+.sub{color:var(--mute);margin-top:8px;max-width:640px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--gold-soft);color:var(--night);font-family:var(--serif);font-weight:900;display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{color:var(--mute);font-size:16px}
+
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.side{border-radius:18px;padding:26px;border:1px solid var(--line)}
+.side.s{background:var(--olive-soft)}
+.side.p{background:var(--sky-soft)}
+.side h3{font-family:var(--serif);font-size:26px;margin-bottom:8px}
+.side.s h3{color:var(--olive)} .side.p h3{color:var(--sky)}
+.side ul{margin:10px 0 18px 20px} .side li{margin:4px 0}
+
+.safety{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:14px;padding:18px 20px;margin-top:22px}
+.safety b{color:var(--bad)}
+.safety ul{margin:6px 0 0 20px} .safety li{margin:2px 0}
+
+/* forms */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:34px 0;box-shadow:0 6px 20px rgba(20,33,61,.05)}
+.field{margin-top:18px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field .hint{font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
+input[type=text],textarea,select{width:100%;border:1.5px solid #cfc5ad;border-radius:12px;padding:12px 14px;background:#fff;font-size:17px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--night);outline:none;box-shadow:0 0 0 3px var(--gold-soft)}
+textarea{min-height:92px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:inline-block;border:1.5px solid #cfc5ad;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:16px}
+.choice input:checked + span{background:var(--night);border-color:var(--night);color:#fff}
+.choice input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--gold-soft);border-radius:12px;padding:14px;margin-top:22px;font-size:16px}
+.check input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--night)}
+.err{color:var(--bad);font-weight:700;margin-top:14px;min-height:1em}
+.formhead{display:flex;align-items:center;gap:14px}
+.badge{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.badge.s{background:var(--olive);color:#fff} .badge.p{background:var(--sky);color:#fff}
+
+/* my pair */
+.pairhead{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:30px}
+.person{border-radius:18px;padding:22px;border:1px solid var(--line)}
+.person.s{background:var(--olive-soft)} .person.p{background:var(--sky-soft)}
+.person .who{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;margin:6px 0}
+.person .pn{font-family:var(--serif);font-size:18px;color:var(--night)}
+.person .meta{font-size:15px;color:var(--mute);margin-top:6px}
+.person .note{margin-top:10px;font-size:16px;background:rgba(255,255,255,.6);border-radius:10px;padding:10px 12px}
+.link-ring{display:grid;place-items:center;font-family:var(--serif);color:var(--gold);font-size:46px;font-weight:900}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tally div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.tally b{font-family:var(--serif);font-size:22px;margin-right:6px;color:var(--night)}
+
+.composer{margin-top:24px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.quick .choice span{font-size:15px;padding:7px 13px}
+.composer .row{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.thread{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;border-radius:16px;padding:10px 14px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+.msg .txt{white-space:pre-wrap}
+.msg.mine{align-self:flex-end;background:#fff8e3;border-color:var(--gold-soft)}
+.msg .k{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.msg .k.learned,.msg .k.davened{color:var(--sky)} .msg .k.mitzvah,.msg .k.safe{color:var(--olive)} .msg .k.request{color:var(--bad)}
+.msg time{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.empty{color:var(--mute);text-align:center;padding:24px;border:1.5px dashed var(--line);border-radius:14px}
+
+.waiting{text-align:center;padding:42px 26px}
+.waiting .pulse{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;background:var(--gold-soft);display:grid;place-items:center;font-family:var(--serif);font-size:34px;color:var(--night);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,167,44,.5)}50%{box-shadow:0 0 0 18px rgba(212,167,44,0)}}
+@media (prefers-reduced-motion: reduce){.waiting .pulse{animation:none}}
+.keybox{background:var(--night);color:#fff;border-radius:14px;padding:18px;margin-top:20px}
+.keybox code{display:block;background:var(--night2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;overflow-wrap:anywhere;color:var(--gold-soft)}
+.keybox p{font-size:15px;color:#d7dceb}
+
+.toolsrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+
+footer{background:var(--night);color:#aeb6cc;margin-top:70px;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .25s,visibility .25s;visibility:hidden;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.demo{background:var(--gold-soft);color:var(--night);text-align:center;font-size:14px;font-weight:700;padding:6px}
+
+@media (max-width:820px){
+  .counters{grid-template-columns:1fr 1fr}
+  .counter:first-child{grid-column:1/-1}
+  .steps,.sides{grid-template-columns:1fr}
+  .pairhead{grid-template-columns:1fr}
+  .link-ring{font-size:30px}
+  .nav a:not(.cta){display:none}
+  .msg{max-width:92%}
+}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Preview mode — sign-ups are saved in this browser only.</div>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#/"><b>ACHIM</b><span class="he">אחים</span></a>
+    <nav class="nav">
+      <a href="#/how">How it works</a>
+      <a href="#/me" id="navme" hidden>My pair</a>
+      <a href="#/join" class="cta" id="navjoin">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff;letter-spacing:.1em">ACHIM</b> — brothers, each holding the other up.</span>
+    <span>A project of <a href="https://thetreeoflifebooks.com/">The Tree of Life</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { Achim, textStore, RuleError, WAYS, LANGS, KINDS, LIMITS } from './core.mjs';
+
+/* ---------- this browser ---------- */
+const mem = {};
+const ls = {
+  get(k){ try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch { mem[k] = v; } },
+  del(k){ try { localStorage.removeItem(k); } catch { delete mem[k]; } },
+};
+let myKey = ls.get('achim.key') || '';
+let modKey = ls.get('achim.mod') || '';
+
+/* ---------- backends: live (/api/achim) or this-browser-only ---------- */
+class Offline extends Error {}
+const live = {
+  async call(method, path, body, extra = {}){
+    const headers = { ...extra };
+    if (myKey) headers['X-Achim-Key'] = myKey;
+    if (body) headers['Content-Type'] = 'application/json';
+    let r, data;
+    try { r = await fetch('/api/achim/' + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); }
+    catch { throw new Offline(); }
+    try { data = await r.json(); } catch { throw new Offline(); }
+    if (!r.ok) throw new RuleError(data.error || 'Something went wrong.', r.status);
+    return data;
+  },
+  stats(){ return this.call('GET', 'stats'); },
+  join(input){ return this.call('POST', 'join', input); },
+  me(){ return this.call('GET', 'me'); },
+  post(input){ return this.call('POST', 'post', input); },
+  report(reason){ return this.call('POST', 'report', { reason }); },
+  leave(){ return this.call('POST', 'leave', {}); },
+  adminList(){ return this.call('GET', 'admin', null, { 'X-Achim-Admin': modKey }); },
+  admin(body){ return this.call('POST', 'admin', body, { 'X-Achim-Admin': modKey }); },
+};
+const localBackend = {
+  get(k){ return ls.get('achim.local:' + k); },
+  set(k, v){ ls.set('achim.local:' + k, v); const ks = this.keys(); if (!ks.includes(k)) { ks.push(k); ls.set('achim.local.keys', JSON.stringify(ks)); } },
+  delete(k){ ls.del('achim.local:' + k); ls.set('achim.local.keys', JSON.stringify(this.keys().filter((x) => x !== k))); },
+  keys(){ try { return JSON.parse(ls.get('achim.local.keys') || '[]'); } catch { return []; } },
+};
+const lstore = textStore(localBackend);
+const lapp = new Achim(lstore);
+const local = {
+  stats(){ return lapp.stats(); },
+  join(input){ return lapp.join(input); },
+  me(){ return lapp.view(myKey); },
+  post(input){ return lapp.post(myKey, input); },
+  report(reason){ return lapp.report(myKey, reason); },
+  leave(){ return lapp.leave(myKey); },
+  async adminList(){ return { flagged: await lapp.flagged((p) => lstore.list(p)) }; },
+  async admin(b){ if (b.action === 'clear') return lapp.clearFlag(b.pairId); await lapp.removePerson(b.personId); return { ok: true }; },
+};
+let api = live, isLive = true;
+
+/* ---------- helpers ---------- */
+const $app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const n = (x) => Number(x || 0).toLocaleString();
+function ago(ts){
+  const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+  if (s < 60) return 'just now';
+  const m = Math.round(s / 60); if (m < 60) return m + ' min ago';
+  const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+  const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+}
+const date = (ts) => new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+// Prayer names may be in Hebrew: let the browser pick the direction.
+const auto = (s) => `<bdi dir="auto">${esc(s)}</bdi>`;
+let toastT;
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function navState(){ document.getElementById('navme').hidden = !myKey; document.getElementById('navjoin').hidden = !!myKey; }
+const privateLink = () => location.origin + location.pathname + '#/key/' + myKey;
+
+/* ---------- pages ---------- */
+const SAFETY = `
+<div class="safety">
+  <b>Keep it safe.</b> Never write a unit, base, location, operation, or when anyone is going in or out — not even in hints.
+  <ul>
+    <li>First names or nicknames only. A Hebrew name with a mother’s name (for prayers) is welcome.</li>
+    <li>No phone numbers, emails or links — the site blocks them.</li>
+    <li>Nobody but your partner ever sees your name. The public sees totals only.</li>
+  </ul>
+</div>`;
+
+async function home(){
+  $app.innerHTML = `
+  <section class="hero">
+    <div class="wrap">
+      <div class="he-big">אחים</div>
+      <h1>Every soldier, paired with someone at home who learns and davens for them — by name.</h1>
+      <p class="lede">One soldier. One scholar or davener. Their names said together every day. They guard us with their bodies; we guard them with Torah and tefillah. Brothers, each holding the other up.</p>
+      <div class="ctas">
+        <a class="btn olive" href="#/join/soldier">I’m a soldier — or signing one up</a>
+        <a class="btn sky" href="#/join/partner">I’ll learn &amp; daven for a soldier</a>
+      </div>
+      <div class="verse">
+        <span class="he">הַאַחֵיכֶם יָבֹאוּ לַמִּלְחָמָה וְאַתֶּם תֵּשְׁבוּ פֹה?</span>
+        <small>“Shall your brothers go out to war while you sit here?” — Bamidbar 32:6</small>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="counters" id="counters" aria-live="polite">
+      ${['Pairs','Soldiers','Learning & davening','Learned for a soldier','Tefillos said'].map((l) => `<div class="counter"><b>—</b><span>${l}</span></div>`).join('')}
+    </div>
+  </div>
+  ${howHtml()}
+  `;
+  try {
+    const s = await api.stats();
+    document.getElementById('counters').innerHTML = [
+      [s.pairs, 'Pairs'], [s.soldiers, 'Soldiers'], [s.partners, 'Learning & davening'],
+      [s.learned, 'Learned for a soldier'], [s.davened, 'Tefillos said'],
+    ].map(([v, l]) => `<div class="counter"><b>${n(v)}</b><span>${l}</span></div>`).join('');
+  } catch {}
+}
+
+function howHtml(){
+  return `
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">When Israel went out against Midian, our Sages teach, for every thousand who went to battle a thousand stood in prayer. ACHIM makes that personal: one name for one name.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Sign up in a minute</h3><p>A first name, and the name to use in prayer. No email, no phone, no account.</p></div>
+        <div class="step"><div class="n">2</div><h3>Get paired, one to one</h3><p>We pair you with the person waiting longest on the other side, in your language.</p></div>
+        <div class="step"><div class="n">3</div><h3>Strengthen each other</h3><p>“I learned a perek for you today.” “Please daven — tough week.” “I put on tefillin in your merit.”</p></div>
+      </div>
+      <div class="sides">
+        <div class="side s">
+          <h3>For soldiers</h3>
+          <p>Know that someone at home says your name every day.</p>
+          <ul>
+            <li>Ask for tefillos when you need them</li>
+            <li>Let your partner know you’re OK</li>
+            <li>Take on a small mitzvah in their merit, if you wish</li>
+            <li>Parents and spouses can sign up a soldier</li>
+          </ul>
+          <a class="btn olive" href="#/join/soldier">Sign up a soldier</a>
+        </div>
+        <div class="side p">
+          <h3>For scholars &amp; daveners</h3>
+          <p>Take one soldier as your own. Learn and daven for them by name.</p>
+          <ul>
+            <li>Choose what you take on — a daf, a perek of Tehillim, a mishnah</li>
+            <li>Log it with one tap so your soldier sees it</li>
+            <li>Yeshivos, kollelim, schools and shuls: each person signs up for one soldier</li>
+          </ul>
+          <a class="btn sky" href="#/join/partner">Take a soldier</a>
+        </div>
+      </div>
+      ${SAFETY}
+    </div>
+  </section>`;
+}
+
+function how(){ $app.innerHTML = howHtml(); }
+
+function chooseRole(){
+  $app.innerHTML = `
+  <section class="block"><div class="wrap narrow">
+    <h2>Join ACHIM</h2>
+    <p class="sub">Which side are you on? Every pair needs both.</p>
+    <div class="sides" style="grid-template-columns:1fr">
+      <a class="side s" href="#/join/soldier" style="text-decoration:none;color:inherit"><h3>I’m a soldier — or signing one up</h3><p>Get paired with someone who will learn and daven for you by name.</p></a>
+      <a class="side p" href="#/join/partner" style="text-decoration:none;color:inherit"><h3>I’ll learn &amp; daven for a soldier</h3><p>Take one soldier as your own and strengthen them with Torah and tefillah.</p></a>
+    </div>
+  </div></section>`;
+}
+
+function joinForm(role){
+  if (myKey) { location.hash = '#/me'; return; }
+  const S = role === 'soldier';
+  const radios = (name, opts, def) => `<div class="choices">${Object.entries(opts).map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}" ${v === def ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;
+  $app.innerHTML = `
+  <div class="wrap narrow">
+  <form class="panel" id="joinf" novalidate>
+    <div class="formhead"><span class="badge ${S ? 's' : 'p'}">${S ? 'Soldier' : 'Learning & davening'}</span><a href="#/join" class="btn link">change</a></div>
+    <h2 style="margin-top:10px">${S ? 'Sign up a soldier' : 'Take a soldier'}</h2>
+    ${S ? `
+      <div class="field"><label>Who’s signing up?</label>${radios('signedBy', { self: 'I’m the soldier', family: 'I’m family, signing them up' }, 'self')}</div>
+      <div class="field"><label for="f-name">Soldier’s first name or nickname</label><input type="text" id="f-name" name="name" maxlength="${LIMITS.nameMax}" autocomplete="off" required></div>
+      <div class="field"><label for="f-pn">Name for tefillah <span style="font-weight:500;color:var(--mute)">(optional)</span></label><input type="text" id="f-pn" name="prayerName" dir="auto" maxlength="${LIMITS.prayerNameMax}" placeholder="e.g. אברהם בן שרה · Avraham ben Sarah" autocomplete="off"><div class="hint">Hebrew name and mother’s name, so your partner can say it in Tehillim and the Mi Shebeirach.</div></div>
+      <div class="field"><label for="f-note">Anything to daven for? <span style="font-weight:500;color:var(--mute)">(optional)</span></label><textarea id="f-note" name="note" maxlength="${LIMITS.noteMax}" placeholder="e.g. strength, a safe return home, a sick grandmother…"></textarea><div class="hint">Nothing about unit, place or timing.</div></div>
+    ` : `
+      <div class="field"><label for="f-name">Your first name</label><input type="text" id="f-name" name="name" maxlength="${LIMITS.nameMax}" autocomplete="given-name" required></div>
+      <div class="field"><label>I will mainly</label>${radios('way', WAYS, 'both')}</div>
+      <div class="field"><label for="f-c">What will you take on for your soldier?</label><input type="text" id="f-c" name="commitment" maxlength="${LIMITS.commitMax}" placeholder="e.g. a chapter of Tehillim every day · a daf of Gemara · Shmiras HaLashon for an hour" required></div>
+      <div class="field"><label for="f-pn">Your name for tefillah <span style="font-weight:500;color:var(--mute)">(optional)</span></label><input type="text" id="f-pn" name="prayerName" dir="auto" maxlength="${LIMITS.prayerNameMax}" placeholder="e.g. משה בן רחל" autocomplete="off"><div class="hint">So your soldier can say a word for you too — strength goes both ways.</div></div>
+      <div class="field"><label for="f-note">A line about you <span style="font-weight:500;color:var(--mute)">(optional)</span></label><textarea id="f-note" name="note" maxlength="${LIMITS.noteMax}" placeholder="e.g. Learning in a kollel in Bnei Brak, father of four."></textarea></div>
+    `}
+    <div class="field"><label>Language</label>${radios('lang', LANGS, 'any')}</div>
+    <label class="check"><input type="checkbox" name="agree"><span>I’ll keep it safe: no unit, base, location or timing; no contact details; kind words only.</span></label>
+    <div class="err" id="joinerr" role="alert"></div>
+    <div style="margin-top:14px"><button class="btn ${S ? 'olive' : 'sky'}" type="submit">${S ? 'Pair me with a scholar' : 'Pair me with a soldier'}</button></div>
+  </form>
+  ${SAFETY}
+  </div>`;
+  document.getElementById('f-name').focus();
+  document.getElementById('joinf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button[type=submit]'), err = document.getElementById('joinerr');
+    err.textContent = '';
+    const v = (k) => (f.elements[k] ? f.elements[k].value : '');
+    const input = { role, name: v('name'), prayerName: v('prayerName'), note: v('note'), lang: v('lang'), agree: f.elements.agree.checked };
+    if (S) input.signedBy = v('signedBy'); else { input.way = v('way'); input.commitment = v('commitment'); }
+    btn.disabled = true;
+    try {
+      const r = await api.join(input);
+      myKey = r.key; ls.set('achim.key', myKey); navState();
+      sessionStorage.setItem('achim.new', '1');
+      location.hash = '#/me';
+    } catch (ex) {
+      if (ex instanceof Offline) await goOffline();
+      err.textContent = ex.message || 'Something went wrong.';
+      btn.disabled = false;
+    }
+  });
+}
+
+function personCard(p, label, you){
+  const s = p.role === 'soldier';
+  return `
+  <div class="person ${s ? 's' : 'p'}">
+    <span class="badge ${s ? 's' : 'p'}">${esc(label)}</span>
+    <div class="who">${auto(p.name)}</div>
+    ${p.prayerName ? `<div class="pn">${auto(p.prayerName)}</div>` : ''}
+    <div class="meta">${s ? (p.signedBy === 'family' ? 'Signed up by family' : 'Soldier') : esc(WAYS[p.way] || '')}${p.lang && p.lang !== 'any' ? ' · ' + esc(LANGS[p.lang]) : ''}</div>
+    ${!s && p.commitment ? `<div class="note"><b>${you ? 'You take on' : 'Takes on'}:</b> ${auto(p.commitment)}</div>` : ''}
+    ${p.note ? `<div class="note">${auto(p.note)}</div>` : ''}
+  </div>`;
+}
+
+const KLABEL = { note: '', learned: 'Learned for you', davened: 'Davened for you', request: 'Please daven', mitzvah: 'A mitzvah in your merit', safe: 'I’m OK' };
+const KMINE = { note: '', learned: 'You learned', davened: 'You davened', request: 'You asked for tefillos', mitzvah: 'Your mitzvah', safe: 'You said you’re OK' };
+const KDEFAULT = { safe: 'I’m OK, thank G-d. Thank you for your tefillos.', request: 'Please daven for me today.', davened: 'I davened for you today.', learned: 'I learned for you today.', mitzvah: 'I did a mitzvah in your merit today.' };
+
+let poll;
+async function me(){
+  clearInterval(poll);
+  if (!myKey) { chooseRole(); return; }
+  let v;
+  try { v = await api.me(); }
+  catch (ex) {
+    if (ex instanceof Offline) { await goOffline(); return me(); }
+    if (ex.status === 401) { ls.del('achim.key'); myKey = ''; navState(); }
+    $app.innerHTML = `<div class="wrap narrow"><div class="panel"><h2>We couldn’t open your page</h2><p class="sub">${esc(ex.message)}</p><p style="margin-top:16px"><a class="btn" href="#/join">Sign up</a></p></div></div>`;
+    return;
+  }
+  const fresh = sessionStorage.getItem('achim.new'); sessionStorage.removeItem('achim.new');
+  const S = v.me.role === 'soldier';
+  const keyBox = `
+    <div class="keybox">
+      <b>${fresh ? 'Save your private link' : 'Your private link'}</b>
+      <p>This link is the only way back to your pair from another phone or computer. Keep it to yourself — anyone with it can write as you.</p>
+      <code id="plink">${esc(privateLink())}</code>
+      <button class="btn gold sm" data-act="copy">Copy link</button>
+    </div>`;
+
+  if (!v.pair) {
+    const w = v.waiting || {};
+    $app.innerHTML = `
+    <div class="wrap narrow">
+      <div class="panel waiting">
+        <div class="pulse">א</div>
+        <h2>${fresh ? 'You’re in. ' : ''}We’re finding your ${S ? 'scholar' : 'soldier'}.</h2>
+        <p class="sub" style="margin:10px auto 0">${w.place ? `You’re <b>#${w.place}</b> in line. ` : ''}The moment someone signs up on the other side, you’ll be paired — this page will show them.${S ? '' : ' Until then, you can already learn and daven for all our soldiers.'}</p>
+        <p class="sub" style="margin:10px auto 0">Know someone who should be on the other side? <button class="btn link" data-act="share">Share ACHIM</button></p>
+      </div>
+      ${keyBox}
+      <div class="toolsrow"><button class="btn link" data-act="leave">Remove my sign-up</button></div>
+    </div>`;
+    poll = setInterval(async () => { if (location.hash !== '#/me') return clearInterval(poll); try { const x = await api.me(); if (x.pair) me(); } catch {} }, 20000);
+    return;
+  }
+
+  const p = v.pair;
+  const kinds = KINDS[v.me.role];
+  const t = p.tally;
+  $app.innerHTML = `
+  <div class="wrap">
+    <section class="block" style="padding-top:36px">
+      <h2>${fresh ? 'You’ve been paired!' : 'Your pair'}</h2>
+      <p class="sub">Together since ${date(p.since)}.${p.flagged ? ' A moderator has been asked to look at this pair.' : ''}</p>
+      <div class="pairhead">
+        ${personCard(v.me, 'You', true)}
+        <div class="link-ring" aria-hidden="true">⟷</div>
+        ${personCard(p.partner, S ? 'Learns & davens for you' : 'Your soldier', false)}
+      </div>
+      <div class="tally">
+        <div><b>${n(t.learned)}</b>times learned</div>
+        <div><b>${n(t.davened)}</b>tefillos</div>
+        <div><b>${n(t.mitzvot)}</b>mitzvos in return</div>
+        <div><b>${n(t.requests)}</b>requests for tefillah</div>
+      </div>
+      ${S ? '' : (p.partner.prayerName ? `<p class="sub" style="margin-top:14px">Say their name in your tefillos: <b>${auto(p.partner.prayerName)}</b></p>` : '')}
+    </section>
+    <div class="narrow" style="margin:0 auto">
+      <form class="composer panel" id="postf" style="margin-top:28px">
+        <label style="font-weight:800;display:block;margin-bottom:10px">${S ? 'Write to the one learning for you' : 'Write to your soldier'}</label>
+        <div class="quick">${Object.entries(kinds).map(([k, o], i) => `<label class="choice"><input type="radio" name="kind" value="${k}" ${i === 0 ? 'checked' : ''}><span>${esc(o.label)}</span></label>`).join('')}</div>
+        <textarea name="text" maxlength="${LIMITS.msgMax}" placeholder="${S ? 'A few words… (nothing about unit, place or timing)' : 'e.g. Learned Perek 3 of Mishnayos Berachos for you.'}"></textarea>
+        <div class="row"><button class="btn ${S ? 'olive' : 'sky'}" type="submit">Send</button><span class="err" id="posterr" role="alert" style="margin:0"></span></div>
+      </form>
+      <div class="thread" id="thread">
+        ${p.messages.length ? p.messages.slice().reverse().map((m) => `
+          <div class="msg ${m.mine ? 'mine' : ''}">
+            ${(m.mine ? KMINE : KLABEL)[m.kind] ? `<span class="k ${m.kind}">${esc((m.mine ? KMINE : KLABEL)[m.kind])}</span>` : ''}
+            ${m.text ? `<div class="txt">${auto(m.text)}</div>` : ''}
+            <time datetime="${new Date(m.at).toISOString()}">${ago(m.at)}</time>
+          </div>`).join('') : `<div class="empty">No messages yet. ${S ? 'Say hello — it means more than you know.' : 'Tell your soldier you’re with them.'}</div>`}
+      </div>
+      ${keyBox}
+      <div class="toolsrow">
+        <button class="btn link" data-act="report">Report a problem</button>
+        <button class="btn link" data-act="leave">Leave ACHIM</button>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('postf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button'), err = document.getElementById('posterr');
+    const kind = f.elements.kind.value;
+    const text = f.elements.text.value.trim() || KDEFAULT[kind] || '';
+    err.textContent = '';
+    btn.disabled = true;
+    try { await api.post({ kind, text }); toast('Sent'); me(); }
+    catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+  });
+  poll = setInterval(async () => {
+    if (location.hash !== '#/me' || document.activeElement?.name === 'text') return;
+    try { const x = await api.me(); if (!x.pair || x.pair.messages.length !== p.messages.length) me(); } catch {}
+  }, 30000);
+}
+
+async function restoreKey(k){
+  if (!/^[A-Za-z0-9]{32}$/.test(k)) { location.hash = '#/'; return; }
+  const prev = myKey;
+  myKey = k;
+  try { await api.me(); ls.set('achim.key', k); navState(); history.replaceState(null, '', '#/me'); toast('Welcome back'); me(); }
+  catch (ex) {
+    if (ex instanceof Offline) { await goOffline(); return restoreKey(k); }
+    myKey = prev;
+    $app.innerHTML = `<div class="wrap narrow"><div class="panel"><h2>That link didn’t work</h2><p class="sub">${esc(ex.message)}</p></div></div>`;
+  }
+}
+
+/* ---------- moderators ---------- */
+async function admin(){
+  if (!modKey) {
+    $app.innerHTML = `<div class="wrap narrow"><form class="panel" id="modf"><h2>Moderators</h2><div class="field"><label for="mk">Moderator key</label><input type="text" id="mk" autocomplete="off"></div><div class="err" id="moderr"></div><div style="margin-top:14px"><button class="btn">Open</button></div></form></div>`;
+    document.getElementById('modf').addEventListener('submit', (e) => { e.preventDefault(); modKey = document.getElementById('mk').value.trim(); ls.set('achim.mod', modKey); admin(); });
+    return;
+  }
+  let list;
+  try { list = (await api.adminList()).flagged; }
+  catch (ex) { modKey = ''; ls.del('achim.mod'); $app.innerHTML = `<div class="wrap narrow"><div class="panel"><h2>Moderators</h2><p class="err">${esc(ex.message)}</p><p><a class="btn" href="#/admin" onclick="setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')))">Try again</a></p></div></div>`; return; }
+  $app.innerHTML = `<div class="wrap narrow"><section class="block"><h2>Reported pairs (${list.length})</h2>
+    <p class="sub">Clear a report, or remove a person. Their partner goes back to the front of the line.</p>
+    ${list.map((x) => `<div class="panel">
+      <p><b>${x.soldier ? auto(x.soldier.name) : '(gone)'}</b> (soldier) ⟷ <b>${x.partner ? auto(x.partner.name) : '(gone)'}</b> — since ${date(x.since)}</p>
+      ${x.reports.map((r) => `<p class="sub">Report by the ${esc(r.by)}, ${ago(r.at)}: ${auto(r.reason || '(no reason)')}</p>`).join('')}
+      <div class="thread">${x.messages.slice(-30).map((m) => `<div class="msg ${m.from === 'partner' ? 'mine' : ''}"><span class="k">${esc(m.from)} · ${esc(m.kind)}</span><div class="txt">${auto(m.text)}</div><time>${ago(m.at)}</time></div>`).join('')}</div>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn sm" data-mod="clear" data-id="${esc(x.id)}">Clear report</button>
+        ${x.soldier ? `<button class="btn sm ghost" data-mod="remove" data-id="${esc(x.soldier.id)}">Remove soldier</button>` : ''}
+        ${x.partner ? `<button class="btn sm ghost" data-mod="remove" data-id="${esc(x.partner.id)}">Remove partner</button>` : ''}
+      </div></div>`).join('') || '<div class="empty">Nothing reported.</div>'}
+    <div class="toolsrow"><button class="btn link" data-act="modout">Sign out</button></div></section></div>`;
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act],[data-mod]');
+  if (!b) return;
+  const act = b.getAttribute('data-act');
+  if (act === 'copy') {
+    try { await navigator.clipboard.writeText(privateLink()); toast('Link copied — keep it somewhere safe'); }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('plink')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Select and copy the link'); }
+  } else if (act === 'share') {
+    const url = location.origin + location.pathname;
+    const data = { title: 'ACHIM — אחים', text: 'Pair a soldier with someone who learns and davens for them by name.', url };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); toast('Link to ACHIM copied'); } } catch {}
+  } else if (act === 'report') {
+    const reason = prompt('What’s wrong? A moderator will read this pair’s messages.');
+    if (reason === null) return;
+    try { await api.report(reason); toast('Thank you — a moderator will look'); me(); } catch (ex) { toast(ex.message); }
+  } else if (act === 'leave') {
+    if (!confirm('Remove your sign-up? Your partner will be paired with someone new, and your messages will be deleted.')) return;
+    try { await api.leave(); } catch (ex) { if (ex.status !== 401) { toast(ex.message); return; } }
+    ls.del('achim.key'); myKey = ''; navState(); toast('Your sign-up was removed'); location.hash = '#/';
+  } else if (act === 'modout') {
+    ls.del('achim.mod'); modKey = ''; location.hash = '#/';
+  }
+  const mod = b.getAttribute('data-mod');
+  if (mod) {
+    if (mod === 'remove' && !confirm('Remove this person from ACHIM?')) return;
+    try { await api.admin(mod === 'clear' ? { action: 'clear', pairId: b.dataset.id } : { action: 'remove', personId: b.dataset.id }); toast('Done'); admin(); }
+    catch (ex) { toast(ex.message); }
+  }
+});
+
+/* ---------- routing ---------- */
+function route(){
+  clearInterval(poll);
+  const h = location.hash.replace(/^#\/?/, '');
+  const [a, b] = h.split('/');
+  window.scrollTo(0, 0);
+  if (a === 'join' && (b === 'soldier' || b === 'partner')) joinForm(b);
+  else if (a === 'join') { if (myKey) location.hash = '#/me'; else chooseRole(); }
+  else if (a === 'me') me();
+  else if (a === 'how') how();
+  else if (a === 'key' && b) restoreKey(b);
+  else if (a === 'admin') admin();
+  else home();
+}
+async function goOffline(){
+  if (!isLive) return;
+  api = local; isLive = false;
+  document.getElementById('demo').hidden = false;
+  // a key from the live site means nothing here
+  if (myKey) { try { await lapp.view(myKey); } catch { ls.del('achim.key'); myKey = ''; navState(); } }
+}
+
+window.addEventListener('hashchange', route);
+navState();
+(async () => {
+  try { await live.stats(); } catch (e) { if (e instanceof Offline) await goOffline(); }
+  route();
+})();
+</script>
+</body>
+</html>
