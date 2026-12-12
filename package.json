@@ -1,0 +1,9 @@
+{
+  "name": "fact",
+  "private": true,
+  "description": "FACT. — a debating platform. Dependencies are for the Netlify Function only.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}
